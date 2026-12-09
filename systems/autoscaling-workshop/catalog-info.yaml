@@ -1,0 +1,8 @@
+apiVersion: backstage.io/v1alpha1
+kind: System
+metadata:
+  name: autoscaling-workshop
+  description: Student deployments of the AWS autoscaling module
+spec:
+  owner: group:default/students
+  domain: student-platform

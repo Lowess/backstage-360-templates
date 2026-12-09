@@ -6,11 +6,14 @@ metadata:
 spec:
   targets:
     - ./groups/demo-team/catalog-info.yaml
+    - ./groups/students/catalog-info.yaml
     - ./domains/commerce/catalog-info.yaml
     - ./domains/platform/catalog-info.yaml
     - ./systems/storefront/catalog-info.yaml
     - ./systems/observability/catalog-info.yaml
+    - ./systems/autoscaling-workshop/catalog-info.yaml
     - ./components/catalog-api/catalog-info.yaml
     - ./components/catalog-web/catalog-info.yaml
     - ./components/metrics-worker/catalog-info.yaml
     - ./templates/student-node-service/template.yaml
+    - ./templates/terragrunt-autoscaling/template.yaml

@@ -1,0 +1,14 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: ${{ values.name | dump }}
+  description: Terragrunt deployment of the AWS autoscaling workshop module
+  tags: [aws, terraform, terragrunt]
+  links:
+    - url: https://github.com/Lowess/terraform-aws-autoscaling
+      title: Terraform module
+spec:
+  type: infrastructure
+  lifecycle: experimental
+  owner: group:default/students
+  system: autoscaling-workshop

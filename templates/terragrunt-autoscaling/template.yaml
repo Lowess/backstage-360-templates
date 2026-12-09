@@ -1,0 +1,100 @@
+apiVersion: scaffolder.backstage.io/v1beta3
+kind: Template
+metadata:
+  name: aws-autoscaling-terragrunt
+  title: AWS Autoscaling with Terragrunt
+  description: Create a Terragrunt deployment that consumes the Terraform autoscaling module
+  tags: [aws, terraform, terragrunt, workshop]
+spec:
+  owner: group:default/students
+  type: infrastructure
+  parameters:
+    - title: Application
+      required: [name, vpcName, amiName, amiOwner, keyName]
+      properties:
+        name:
+          title: Application name
+          type: string
+          description: Unique name for this workshop deployment
+          ui:field: EntityNamePicker
+          ui:autofocus: true
+        awsRegion:
+          title: AWS Region
+          type: string
+          default: us-east-1
+          enum: [us-east-1]
+        vpcName:
+          title: VPC name
+          type: string
+          description: Name of the existing VPC used by the module discovery step
+        amiName:
+          title: Application AMI name
+          type: string
+          description: Name of an existing AMI that serves the application
+        amiOwner:
+          title: AMI owner account ID
+          type: string
+          pattern: '^[0-9]{12}$'
+        keyName:
+          title: EC2 key pair name
+          type: string
+        instanceType:
+          title: Instance type
+          type: string
+          default: t3.micro
+        desiredSize:
+          title: Desired instance count
+          type: integer
+          default: 1
+          minimum: 1
+          maximum: 2
+    - title: GitHub repository
+      required: [repoUrl]
+      properties:
+        repoUrl:
+          title: New public repository
+          type: string
+          ui:field: RepoUrlPicker
+          ui:options:
+            allowedHosts: [github.com]
+            requestUserCredentials:
+              secretsKey: USER_OAUTH_TOKEN
+              additionalScopes:
+                github: [public_repo]
+  steps:
+    - id: fetchBase
+      name: Generate Terragrunt files
+      action: fetch:template
+      input:
+        url: ./content
+        values:
+          name: ${{ parameters.name }}
+          awsRegion: ${{ parameters.awsRegion }}
+          vpcName: ${{ parameters.vpcName }}
+          amiName: ${{ parameters.amiName }}
+          amiOwner: ${{ parameters.amiOwner }}
+          keyName: ${{ parameters.keyName }}
+          instanceType: ${{ parameters.instanceType }}
+          desiredSize: ${{ parameters.desiredSize }}
+    - id: publish
+      name: Publish repository
+      action: publish:github
+      input:
+        description: Terragrunt deployment for ${{ parameters.name }}
+        repoUrl: ${{ parameters.repoUrl }}
+        repoVisibility: public
+        defaultBranch: main
+        token: ${{ secrets.USER_OAUTH_TOKEN }}
+    - id: register
+      name: Register in Backstage
+      action: catalog:register
+      input:
+        repoContentsUrl: ${{ steps.publish.output.repoContentsUrl }}
+        catalogInfoPath: /catalog-info.yaml
+  output:
+    links:
+      - title: GitHub repository
+        url: ${{ steps.publish.output.remoteUrl }}
+      - title: Open in catalog
+        icon: catalog
+        entityRef: ${{ steps.register.output.entityRef }}

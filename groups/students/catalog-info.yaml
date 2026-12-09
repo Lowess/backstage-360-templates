@@ -1,0 +1,8 @@
+apiVersion: backstage.io/v1alpha1
+kind: Group
+metadata:
+  name: students
+  description: Student workshop participants
+spec:
+  type: team
+  children: []
