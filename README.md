@@ -24,8 +24,12 @@ The template's generated component belongs to `student-storefront` and is owned 
 ## Terragrunt workshop template
 
 The **AWS Autoscaling with Terragrunt** template generates a public repository
-with `terragrunt.hcl` and a Backstage component. The component belongs to the
-`autoscaling-workshop` system and is owned by the `students` group. It consumes
+with `terragrunt.hcl` and registers a Backstage component. If the selected
+public repository already exists, the template opens a pull request that adds
+the files under `terragrunt/<application-name>/`, leaving existing files in
+place. After merging that PR, register the new component using the file URL
+shown by Backstage. The component belongs to the `autoscaling-workshop` system,
+is named `<application-name>-autoscaling`, and is owned by the `students` group. It consumes
 `Lowess/terraform-aws-autoscaling` at `master`; the module is currently a
 workshop skeleton, so students need to implement its ALB and ASG resources
 before it can deploy an autoscaling application.
