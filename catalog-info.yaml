@@ -1,0 +1,16 @@
+apiVersion: backstage.io/v1alpha1
+kind: Location
+metadata:
+  name: backstage-360-workshop
+  description: Example entities and templates for the Backstage student workshop
+spec:
+  targets:
+    - ./groups/demo-team/catalog-info.yaml
+    - ./domains/commerce/catalog-info.yaml
+    - ./domains/platform/catalog-info.yaml
+    - ./systems/storefront/catalog-info.yaml
+    - ./systems/observability/catalog-info.yaml
+    - ./components/catalog-api/catalog-info.yaml
+    - ./components/catalog-web/catalog-info.yaml
+    - ./components/metrics-worker/catalog-info.yaml
+    - ./templates/student-node-service/template.yaml

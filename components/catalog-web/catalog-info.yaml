@@ -1,0 +1,13 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: student-catalog-web
+  description: Fictional website that consumes the shop catalog API
+  tags: [workshop, demo]
+spec:
+  type: website
+  lifecycle: experimental
+  owner: group:default/demo-team
+  system: student-storefront
+  dependsOn:
+    - component:default/student-catalog-api

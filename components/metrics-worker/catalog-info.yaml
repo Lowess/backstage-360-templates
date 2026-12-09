@@ -1,0 +1,11 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: student-metrics-worker
+  description: Fictional worker that processes shop metrics
+  tags: [workshop, demo]
+spec:
+  type: service
+  lifecycle: experimental
+  owner: group:default/demo-team
+  system: student-observability

@@ -1,0 +1,63 @@
+apiVersion: scaffolder.backstage.io/v1beta3
+kind: Template
+metadata:
+  name: student-node-service
+  title: Student Node.js service (test)
+  description: Create a tiny public GitHub repository and register its component in the catalog
+  tags: [recommended, workshop, nodejs]
+spec:
+  owner: group:default/demo-team
+  type: service
+  parameters:
+    - title: Service details
+      required: [name]
+      properties:
+        name:
+          title: Name
+          type: string
+          description: Unique Backstage component name
+          ui:field: EntityNamePicker
+          ui:autofocus: true
+    - title: GitHub repository
+      required: [repoUrl]
+      properties:
+        repoUrl:
+          title: Repository location
+          type: string
+          ui:field: RepoUrlPicker
+          ui:options:
+            allowedHosts: [github.com]
+            requestUserCredentials:
+              secretsKey: USER_OAUTH_TOKEN
+              additionalScopes:
+                github: [public_repo]
+  steps:
+    - id: fetch
+      name: Generate the service
+      action: fetch:template
+      input:
+        url: ./content
+        values:
+          name: ${{ parameters.name }}
+    - id: publish
+      name: Publish on GitHub
+      action: publish:github
+      input:
+        repoUrl: ${{ parameters.repoUrl }}
+        description: Workshop test service ${{ parameters.name }}
+        token: ${{ secrets.USER_OAUTH_TOKEN }}
+        repoVisibility: public
+        defaultBranch: main
+    - id: register
+      name: Register in the catalog
+      action: catalog:register
+      input:
+        repoContentsUrl: ${{ steps['publish'].output.repoContentsUrl }}
+        catalogInfoPath: /catalog-info.yaml
+  output:
+    links:
+      - title: GitHub repository
+        url: ${{ steps['publish'].output.remoteUrl }}
+      - title: Backstage component
+        icon: catalog
+        entityRef: ${{ steps['register'].output.entityRef }}

@@ -1,0 +1,11 @@
+apiVersion: backstage.io/v1alpha1
+kind: Group
+metadata:
+  name: demo-team
+  description: Fictional team used by the student workshop
+spec:
+  type: team
+  profile:
+    displayName: Demo Team
+  children: []
+  members: []

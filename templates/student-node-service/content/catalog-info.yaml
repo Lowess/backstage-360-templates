@@ -1,0 +1,11 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: ${{ values.name }}
+  description: Node.js service generated in the Backstage student workshop
+  tags: [workshop, nodejs]
+spec:
+  type: service
+  lifecycle: experimental
+  owner: group:default/demo-team
+  system: student-storefront

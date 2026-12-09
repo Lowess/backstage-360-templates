@@ -1,0 +1,8 @@
+apiVersion: backstage.io/v1alpha1
+kind: System
+metadata:
+  name: student-storefront
+  description: Fictional online shop used in the workshop
+spec:
+  owner: group:default/demo-team
+  domain: student-commerce
