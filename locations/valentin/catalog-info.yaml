@@ -1,8 +1,0 @@
-apiVersion: backstage.io/v1alpha1
-kind: Location
-metadata:
-  name: valentin-backstage-templates
-spec:
-  type: url
-  targets:
-    - https://github.com/ValentinDuval/backstage-template/blob/main/template.yaml

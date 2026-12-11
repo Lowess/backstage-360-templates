@@ -4,16 +4,18 @@ metadata:
   name: backstage-360-workshop
   description: Example entities and templates for the Backstage student workshop
 spec:
+  type: url
   targets:
-    - ./groups/demo-team/catalog-info.yaml
-    - ./groups/students/catalog-info.yaml
-    - ./domains/commerce/catalog-info.yaml
-    - ./domains/platform/catalog-info.yaml
-    - ./systems/storefront/catalog-info.yaml
-    - ./systems/observability/catalog-info.yaml
-    - ./systems/autoscaling-workshop/catalog-info.yaml
-    - ./components/catalog-api/catalog-info.yaml
-    - ./components/catalog-web/catalog-info.yaml
-    - ./components/metrics-worker/catalog-info.yaml
-    - ./templates/student-node-service/template.yaml
-    - ./templates/terragrunt-autoscaling/template.yaml
+    - https://github.com/Lowess/backstage-360-templates/blob/main/groups/demo-team/catalog-info.yaml
+    - https://github.com/Lowess/backstage-360-templates/blob/main/groups/students/catalog-info.yaml
+    - https://github.com/Lowess/backstage-360-templates/blob/main/domains/commerce/catalog-info.yaml
+    - https://github.com/Lowess/backstage-360-templates/blob/main/domains/platform/catalog-info.yaml
+    - https://github.com/Lowess/backstage-360-templates/blob/main/systems/storefront/catalog-info.yaml
+    - https://github.com/Lowess/backstage-360-templates/blob/main/systems/observability/catalog-info.yaml
+    - https://github.com/Lowess/backstage-360-templates/blob/main/systems/autoscaling-workshop/catalog-info.yaml
+    - https://github.com/Lowess/backstage-360-templates/blob/main/components/catalog-api/catalog-info.yaml
+    - https://github.com/Lowess/backstage-360-templates/blob/main/components/catalog-web/catalog-info.yaml
+    - https://github.com/Lowess/backstage-360-templates/blob/main/components/metrics-worker/catalog-info.yaml
+    - https://github.com/Lowess/backstage-360-templates/blob/main/templates/student-node-service/template.yaml
+    - https://github.com/Lowess/backstage-360-templates/blob/main/templates/terragrunt-autoscaling/template.yaml
+    - https://github.com/ValentinDuval/backstage-template/blob/main/template.yaml
