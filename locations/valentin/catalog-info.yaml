@@ -5,4 +5,4 @@ metadata:
 spec:
   type: url
   targets:
-    - https://github.com/ValentinDuval/backstage-template/template.yaml
+    - https://github.com/ValentinDuval/backstage-template/blob/main/template.yaml
